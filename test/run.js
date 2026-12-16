@@ -95,8 +95,8 @@ console.log('\n== Stream resolves from an audio source (Arcod is primary) ==');
 console.log('\n== Search rows only come from audio sources ==');
 {
   const res = await searchAll('miles davis so what', 'LOSSLESS');
-  const onlyAudio = res.tracks.every((t) => t.id.startsWith('ar:') || t.id.startsWith('pm:'));
-  ok('every row comes from Arcod or PencariMusic', onlyAudio, JSON.stringify(res.tracks.map((t) => t.id).slice(0, 5)));
+  const onlyAudio = res.tracks.every((t) => t.id.startsWith('ar:') || t.id.startsWith('pm:') || t.id.startsWith('ol:'));
+  ok('every row comes from Arcod, PencariMusic, or OpenLossless', onlyAudio, JSON.stringify(res.tracks.map((t) => t.id).slice(0, 5)));
 }
 
 console.log('\n== Misses and bad input ==');
