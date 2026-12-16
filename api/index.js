@@ -101,7 +101,7 @@ export default async function handler(req, res) {
         const id = decodeURIComponent(path.slice('/stream/'.length));
         if (!id)
             return json(res, 404, { error: 'missing id' });
-        const stream = await resolveStream(id, url.searchParams.get('quality'));
+        const stream = await resolveStream(id, url.searchParams.get('quality'), url.searchParams.get('atmos') ?? 'stereo');
         if (!stream)
             return json(res, 404, { error: 'not available in this addon' });
         return json(res, 200, stream);

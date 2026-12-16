@@ -60,6 +60,15 @@ export default {
                 { label: 'Low (data saver)', value: 'low' },
               ],
             },
+            {
+              key: 'atmos',
+              type: 'select',
+              default: 'auto',
+              options: [
+                { label: 'Stereo only', value: 'stereo' },
+                { label: 'Dolby Atmos when available', value: 'auto' },
+              ],
+            },
           ],
         });
       }
@@ -101,7 +110,8 @@ export default {
       if (url.pathname.startsWith('/stream/')) {
         const id = decodeURIComponent(url.pathname.slice('/stream/'.length));
         const quality = url.searchParams.get('quality') ?? 'LOSSLESS';
-        const resolved = await resolveStream(id, quality);
+        const atmos = url.searchParams.get('atmos') ?? 'auto';
+        const resolved = await resolveStream(id, quality, atmos);
         if (!resolved) return json(404, { error: 'Not found' });
         const proxiedUrl = `${url.origin}/proxy?u=${encodeURIComponent(resolved.url)}`;
         return json(200, { ...resolved, url: proxiedUrl });
