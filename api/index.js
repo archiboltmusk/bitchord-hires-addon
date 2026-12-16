@@ -5,11 +5,11 @@ const bitchord = createBitChordAuth({
 });
 const MANIFEST = {
     id: 'dev.akira.bitchord-hires',
-    name: 'juanjob hi res',
-    version: '1.2.6',
-    description: 'Lossless addon: Arcod hi-res (up to 24/192) as the main audio source and PencariMusic as backup (direct with proxy fallback). Only rows with their own audio. Automatic failover.',
+    name: 'Hi-Res Lossless (Vercel)',
+    version: '2.0.0',
+    description: 'Lossless addon: Arcod hi-res (up to 24/192), PencariMusic, Tidal, Internet Archive FLAC & JioSaavn 320k.',
     resources: ['search', 'stream'],
-    bitchordAuth: true,
+    bitchordAuth: false,
     checkValidLossless: 1,
     allowDownloads: 1,
     settings: [
@@ -76,11 +76,6 @@ export default async function handler(req, res) {
     if (path === '/' || path === '/manifest.json') {
         return json(res, 200, MANIFEST);
     }
-    const auth = await bitchord.verifyRequest(req);
-    if (!auth.ok) {
-        const rejection = bitchord.rejection(auth);
-        return json(res, rejection.status, rejection.body, rejection.headers);
-    }
     if (path === '/health') {
         try {
             const report = await health();
@@ -91,7 +86,7 @@ export default async function handler(req, res) {
         }
     }
     if (path === '/search') {
-        const query = url.searchParams.get('q') || '';
+        const query = url.searchParams.get('q') || `${url.searchParams.get('title') ?? ''} ${url.searchParams.get('artist') ?? ''}`.trim();
         if (!query.trim())
             return json(res, 200, { tracks: [] });
         try {
